@@ -528,6 +528,49 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 #bv .bv-flash-c{align-self:flex-start;margin-top:.2rem;padding:.15rem .6rem;border-radius:999px;background:#22314F;color:#FFD27A;font:800 .95rem var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 @media (max-width:360px){#bv .bv-flash{grid-template-columns:34% 1fr}#bv .bv-flash-t{font-size:.95rem}}
 @media (prefers-reduced-motion:reduce){#bv .bv-flash{animation:none}}
+/* ---- Combo flash ---- */
+.flash-slot:empty{display:none}.flash-slot{width:100%}
+#bv .flash-slot{margin:0 0 .85rem}.flash-carta{max-width:1000px;margin:0 auto;padding:.9rem 1rem 0}
+.fl{--g:#FFD27A;position:relative;overflow:hidden;border-radius:22px;color:#fff;padding:.9rem;background:radial-gradient(120% 90% at 85% 0%,#3a2a7a 0%,#1b2559 45%,#0b1230 100%);border:3px solid #F6C65B;box-shadow:0 0 0 0 rgba(255,210,122,.8),0 0 28px rgba(246,198,91,.55),0 14px 34px rgba(0,0,0,.5);animation:flGlow 1.9s ease-out infinite;text-align:left;font-family:var(--f-body,var(--sans,system-ui))}
+.fl::before{content:"";position:absolute;top:0;bottom:0;left:-45%;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:flShine 3.2s ease-in-out infinite;z-index:3;pointer-events:none}
+.fl-stars{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(2px 2px at 8% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 22% 62%,#FFE9A8,transparent),radial-gradient(2px 2px at 40% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 58% 80%,#fff,transparent),radial-gradient(2px 2px at 73% 34%,#FFE9A8,transparent),radial-gradient(1.5px 1.5px at 90% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 15% 90%,#fff,transparent),radial-gradient(2px 2px at 66% 8%,#fff,transparent);animation:flTwinkle 2.4s ease-in-out infinite alternate}
+.fl>*{position:relative;z-index:1}
+.fl-moon{position:absolute!important;top:.55rem;right:.7rem;width:46px;height:46px;z-index:1;filter:drop-shadow(0 0 10px rgba(255,226,154,.8));animation:flFloat 5s ease-in-out infinite}
+.fl-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;padding-right:3.4rem;margin-bottom:.7rem}
+.fl-badge{display:inline-flex;align-items:center;gap:.35rem;background:linear-gradient(100deg,#FFD27A,#F6A52D);color:#3a1d05;font:900 1rem/1 var(--f-body,system-ui);letter-spacing:.12em;padding:.45rem .85rem;border-radius:999px;box-shadow:0 0 16px rgba(246,165,45,.8);animation:flBeat 1.1s ease-in-out infinite}
+.fl-badge svg{width:18px;height:18px;fill:#3a1d05}
+.fl-win{font:800 .8rem var(--f-body,system-ui);letter-spacing:.14em;text-transform:uppercase;color:#FFE29A}
+.fl-body{display:grid;gap:.85rem}
+.fl-photo{position:relative;border-radius:16px;overflow:hidden;border:2px solid rgba(255,226,154,.7);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.fl-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.fl-sticker{position:absolute;left:.6rem;bottom:.6rem;background:#E23B2E;color:#fff;font:900 .95rem/1.05 var(--f-body,system-ui);text-align:center;padding:.5rem .65rem;border-radius:50%;width:4.6rem;height:4.6rem;display:grid;place-items:center;transform:rotate(-10deg);border:2px dashed #fff;box-shadow:0 4px 14px rgba(0,0,0,.5);animation:flWob 1.6s ease-in-out infinite}
+.fl-info h3{font:400 clamp(1.7rem,7vw,2.4rem)/1.05 var(--f-display,var(--serif,serif));color:#FFE29A;text-shadow:0 0 18px rgba(255,210,122,.55);margin:0}
+.fl-info p{margin:.35rem 0 .2rem;font-size:1rem;line-height:1.4;color:#f1ebff}
+.fl-price{display:flex;align-items:baseline;gap:.5rem;margin:.2rem 0 .1rem}
+.fl-price small{font:700 .85rem var(--f-body,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#cfc6ff}
+.fl-price strong{font:900 clamp(2.6rem,12vw,3.9rem)/1 var(--f-body,system-ui);color:#fff;text-shadow:0 0 14px #F6C65B,0 0 30px rgba(246,198,91,.7);letter-spacing:-.02em;animation:flBeat 1.3s ease-in-out infinite;transform-origin:left center}
+.fl-count{margin:.55rem 0 .2rem;background:rgba(5,9,28,.65);border:1px solid rgba(255,226,154,.55);border-radius:16px;padding:.55rem .7rem .65rem}
+.fl-lbl{display:block;font:800 .78rem var(--f-body,system-ui);letter-spacing:.2em;text-transform:uppercase;color:#FFD27A;text-align:center}
+.fl-boxes{display:flex;align-items:flex-start;justify-content:center;gap:.4rem;margin-top:.3rem}
+.fl-boxes div{display:grid;justify-items:center;gap:.1rem}
+.fl-boxes b{display:block;min-width:3.5rem;text-align:center;font:900 2.3rem/1 var(--f-body,system-ui);font-variant-numeric:tabular-nums;color:#fff;background:linear-gradient(180deg,#2d3a86,#141c4d);border:1px solid #F6C65B;border-radius:12px;padding:.4rem .3rem;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),0 0 12px rgba(246,198,91,.35)}
+.fl-boxes small{font:700 .6rem var(--f-body,system-ui);letter-spacing:.14em;text-transform:uppercase;color:#bdb5ec}
+.fl-boxes i{font:900 2rem/1.5 var(--f-body,system-ui);font-style:normal;color:#FFD27A;animation:flBlink 1s steps(2,start) infinite}
+.fl-ask{font:700 .85rem var(--f-body,system-ui)!important;color:#FFD27A!important;margin:.5rem 0 0!important}
+.fl-hot .fl-boxes b{background:linear-gradient(180deg,#d6402f,#8f1d12);border-color:#fff;animation:flHot .7s ease-in-out infinite alternate}
+.fl-hot .fl-lbl::after{content:" · ¡últimos minutos!"}
+.fl-soon{border-color:#9DB4E6;animation:none;box-shadow:0 0 22px rgba(157,180,230,.5),0 12px 28px rgba(0,0,0,.45)}
+.fl-soon .fl-badge{animation:none}.fl-soon .fl-sticker{display:none}
+@media (min-width:720px){.fl{padding:1.2rem}.fl-body{grid-template-columns:1.05fr 1fr;align-items:center;gap:1.3rem}.fl-boxes b{min-width:4.2rem;font-size:2.7rem}}
+@keyframes flGlow{0%{box-shadow:0 0 0 0 rgba(255,210,122,.8),0 0 28px rgba(246,198,91,.55),0 14px 34px rgba(0,0,0,.5)}70%{box-shadow:0 0 0 20px rgba(255,210,122,0),0 0 34px rgba(246,198,91,.7),0 14px 34px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 0 rgba(255,210,122,0),0 0 28px rgba(246,198,91,.55),0 14px 34px rgba(0,0,0,.5)}}
+@keyframes flShine{0%{left:-45%}55%,100%{left:125%}}
+@keyframes flTwinkle{from{opacity:.35}to{opacity:1}}
+@keyframes flFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes flBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes flWob{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(-4deg) scale(1.08)}}
+@keyframes flBlink{to{opacity:.25}}
+@keyframes flHot{to{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.fl,.fl::before,.fl-stars,.fl-moon,.fl-badge,.fl-price strong,.fl-sticker,.fl-boxes i,.fl-hot .fl-boxes b{animation:none}}
 </style>
 </head>
 <body>
@@ -585,16 +628,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
   <div class="bv-seal-wrap" id="bv-seal-wrap" aria-hidden="true"><img class="bv-seal" src="assets/hola/sello.webp" alt="" width="420" height="420"></div>
   <div class="bv-visits" id="bv-visits" hidden aria-label="Visitas a esta página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="bv-visits-n">0</b><span>visitas</span></div>
   <div class="wrap2">
-    <aside class="bv-flash" id="bv-flash" hidden aria-live="polite">
-      <img class="bv-flash-img" src="assets/hola/flash.jpg" alt="Torta red velvet con un iced latté" width="520" height="378">
-      <div class="bv-flash-body">
-        <span class="bv-flash-tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span id="bv-flash-tag">Promo flash</span></span>
-        <b class="bv-flash-t">Torta red velvet + Iced Latté</b>
-        <span class="bv-flash-p"><strong>$10.000</strong> <span>todo</span></span>
-        <span class="bv-flash-g">Solo hoy · quedan 3 porciones</span>
-        <span class="bv-flash-c" id="bv-flash-c">--:--:--</span>
-      </div>
-    </aside>
+    <div class="flash-slot" id="flash-home"></div>
     <span class="bv-pill"><i class="bv-dot" id="bv-dot"></i><span id="bv-abierto">Todos los días · 10:00 a. m. a 8:30 p. m.</span></span>
     <h1>Café, libros y repostería.<br>Estamos aquí arriba.</h1>
     <p class="bv-lead">Sube al <b>2.º piso</b> · Cra. 6 #4B-19, Cajicá, a dos cuadras del parque principal.</p>
@@ -788,6 +822,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 
 <!-- ================= CARTA ================= -->
 <main id="view-carta" hidden>
+  <div class="flash-slot flash-carta" id="flash-carta"></div>
   <div class="carta-hero">
     <div class="ch-bg" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap">
@@ -993,23 +1028,40 @@ h.addEventListener("pointerleave",function(){sl.style.setProperty("--tilt","0deg
 function tog(e){if(e.target.closest("a,summary"))return;var o=el.classList.toggle("open");el.setAttribute("aria-expanded",o?"true":"false")}
 el.addEventListener("click",tog);el.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target===el){e.preventDefault();tog(e)}});})();
 
-/* ---- Promo flash: se muestra solo en su horario (hora de Bogotá) y se acaba sola ---- */
+/* ---- Combos flash: aparecen solos en su horario (hora de Bogotá), con cuenta regresiva ---- */
 (function(){
-var FLASH={inicio:"12:30",fin:"14:30",dias:[1,2,3,4,5],desde:"2026-11-27",hasta:"2026-11-27"}; /* dias: 0=domingo ... 6=sábado; desde/hasta: "AAAA-MM-DD" opcional */
-var box=document.getElementById("bv-flash"),tag=document.getElementById("bv-flash-tag"),cr=document.getElementById("bv-flash-c");if(!box)return;
-function hora(t){var a=t.split(":"),h=+a[0];return ((h%12)||12)+":"+a[1]+(h>=12?" p. m.":" a. m.")}
-function hm(t){var a=t.split(":");return (+a[0])*3600+(+a[1])*60}
+/* dias: 0=domingo ... 6=sábado · desde/hasta: "AAAA-MM-DD" (opcional) · avisoMin: minutos antes para mostrar "Empieza en" */
+var FLASHES=[{id:"noches",inicio:"16:00",fin:"18:00",dias:[0,1,2,3,4,5,6],desde:null,hasta:null,avisoMin:180,
+ titulo:"Las Mil y Una Noches",detalle:"Pastel de espinaca y ricotta + Soda Noche de Insomnio",precio:"$16.000",
+ foto:"assets/combos/mil-y-una-noches.jpg",alt:"Combo Las Mil y Una Noches: soda de mora y pastel de espinaca y ricotta"}];
+var slots=["flash-home","flash-carta"].map(function(i){return document.getElementById(i)}).filter(Boolean);if(!slots.length)return;
 var DIAS={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
-function fmt(n){n=Math.max(0,n);var h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return (h?String(h).padStart(2,"0")+":":"00:")+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
-function hoy(){var f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota",weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",hourCycle:"h23",hour:"numeric",minute:"numeric",second:"numeric"}).formatToParts(new Date()),p={};f.forEach(function(x){p[x.type]=x.value});
-return {dia:DIAS[p.weekday],fecha:p.year+"-"+p.month+"-"+p.day,seg:(+p.hour)*3600+(+p.minute)*60+(+p.second)}}
-function tick(){try{var n=hoy(),a=hm(FLASH.inicio),b=hm(FLASH.fin);
- var ok=FLASH.dias.indexOf(n.dia)>-1&&(!FLASH.desde||n.fecha>=FLASH.desde)&&(!FLASH.hasta||n.fecha<=FLASH.hasta);
- if(!ok||n.seg>=b){box.hidden=true;return}
- box.hidden=false;
- if(n.seg<a){tag.textContent="Promo flash · empieza a las "+hora(FLASH.inicio);cr.textContent="Empieza en "+fmt(a-n.seg)}
- else{tag.textContent="Promo flash · hasta las "+hora(FLASH.fin);cr.textContent="Termina en "+fmt(b-n.seg)}
-}catch(e){box.hidden=true}}
+function hm(t){var a=t.split(":");return (+a[0])*3600+(+a[1])*60}
+function hora(t){var a=t.split(":"),h=+a[0];return ((h%12)||12)+":"+a[1]+(h>=12?" p. m.":" a. m.")}
+function p2(n){return String(n).padStart(2,"0")}
+function ahora(){var f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota",weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",hourCycle:"h23",hour:"numeric",minute:"numeric",second:"numeric"}).formatToParts(new Date()),p={};f.forEach(function(x){p[x.type]=x.value});
+ return {dia:DIAS[p.weekday],fecha:p.year+"-"+p.month+"-"+p.day,seg:(+p.hour)*3600+(+p.minute)*60+(+p.second)}}
+function estado(f,n){if(f.dias.indexOf(n.dia)<0)return null;if(f.desde&&n.fecha<f.desde)return null;if(f.hasta&&n.fecha>f.hasta)return null;
+ var a=hm(f.inicio),b=hm(f.fin);if(n.seg>=b)return null;if(n.seg>=a)return {k:"on",left:b-n.seg};
+ if(a-n.seg<=f.avisoMin*60)return {k:"soon",left:a-n.seg};return null}
+function html(f,st){return '<section class="fl" aria-label="Combo flash: '+f.titulo+'"><div class="fl-stars" aria-hidden="true"></div>'
+ +'<svg class="fl-moon" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 8a26 26 0 1 0 12 34A22 22 0 0 1 44 8z" fill="#FFE29A"/></svg>'
+ +'<div class="fl-head"><span class="fl-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>COMBO FLASH</span><span class="fl-win">Solo de '+hora(f.inicio)+' a '+hora(f.fin)+'</span></div>'
+ +'<div class="fl-body"><div class="fl-photo"><img src="'+f.foto+'" alt="'+f.alt+'" width="700" height="522"><span class="fl-sticker">¡Solo<br>2 horas!</span></div>'
+ +'<div class="fl-info"><h3>'+f.titulo+'</h3><p>'+f.detalle+'</p><div class="fl-price"><small>todo por</small><strong>'+f.precio+'</strong></div>'
+ +'<div class="fl-count"><span class="fl-lbl"></span><div class="fl-boxes"><div><b data-h>00</b><small>horas</small></div><i>:</i><div><b data-m>00</b><small>min</small></div><i>:</i><div><b data-s>00</b><small>seg</small></div></div></div>'
+ +'<p class="fl-ask">Pídelo en caja mientras dure el cronómetro.</p></div></div></section>'}
+var cache={};
+function tick(){var n;try{n=ahora()}catch(e){return}
+ var act=null,st=null;for(var i=0;i<FLASHES.length;i++){st=estado(FLASHES[i],n);if(st){act=FLASHES[i];break}}
+ var key=act?act.id+":"+st.k:"";
+ slots.forEach(function(sl){
+  if(cache[sl.id]!==key){cache[sl.id]=key;sl.innerHTML=act?html(act,st):""}
+  if(!act)return;var t=st.left,h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60,root=sl.firstChild;
+  root.querySelector("[data-h]").textContent=p2(h);root.querySelector("[data-m]").textContent=p2(m);root.querySelector("[data-s]").textContent=p2(s);
+  root.querySelector(".fl-lbl").textContent=st.k==="on"?"Termina en":"Empieza en";
+  root.classList.toggle("fl-soon",st.k==="soon");root.classList.toggle("fl-hot",st.k==="on"&&t<600);
+ })}
 tick();setInterval(tick,1000);})();
 
 /* ---- Con cariño: mensajes que se turnan en la casilla y se leen al tocar ---- */
