@@ -571,6 +571,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 .fl-ban .fl-head{padding-right:0}
 @media (min-width:720px){.fl-bandesc{grid-template-columns:auto 1fr;gap:1.6rem}.fl-big{padding:0 1rem}}
 .fl-fade::before{content:"";position:absolute;left:0;right:0;top:0;height:20%;background:linear-gradient(#1a0f35,rgba(26,15,53,0));z-index:1;pointer-events:none}
+.fl-str .fl-sticker{left:auto;right:.6rem}
 @keyframes flGlow{0%{box-shadow:0 0 0 0 rgba(255,210,122,.8),0 0 28px rgba(246,198,91,.55),0 14px 34px rgba(0,0,0,.5)}70%{box-shadow:0 0 0 20px rgba(255,210,122,0),0 0 34px rgba(246,198,91,.7),0 14px 34px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 0 rgba(255,210,122,0),0 0 28px rgba(246,198,91,.55),0 14px 34px rgba(0,0,0,.5)}}
 @keyframes flShine{0%{left:-45%}55%,100%{left:125%}}
 @keyframes flTwinkle{from{opacity:.35}to{opacity:1}}
@@ -1042,7 +1043,7 @@ el.addEventListener("click",tog);el.addEventListener("keydown",function(e){if((e
 /* dias: 0=domingo ... 6=sábado · desde/hasta: "AAAA-MM-DD" (opcional) · avisoMin: minutos antes para mostrar "Empieza en" */
 var FLASHES=[{id:"croissant-soda",inicio:"12:00",fin:"14:00",dias:[0,1,2,3,4,5,6],desde:null,hasta:null,avisoMin:180,
  titulo:"Croissant + Soda",detalle:"Croissant de jamón y queso + Soda de 350 ml a elección",precio:"$16.000",
- foto:"assets/combos/sodas-equinoccio.jpg",alt:"Tres sodas artesanales de Equinoccio: frutos rojos, amarillos y verdes, frente a la chimenea"},
+ foto:"assets/combos/sodas-croissant-flash.jpg",stR:true,alt:"Croissant de jamón y queso junto a tres sodas artesanales de Equinoccio frente a la chimenea"},
 {id:"volante10",tipo:"banner",inicio:"00:00",fin:"18:00",dias:[0,1,2,3,4,5,6],desde:"2026-11-29",hasta:"2026-11-29",avisoMin:0}];
 var slots=["flash-home","flash-carta"].map(function(i){return document.getElementById(i)}).filter(Boolean);if(!slots.length)return;
 var DIAS={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
@@ -1061,7 +1062,7 @@ function htmlBanner(f,st){return '<section class="fl fl-ban" aria-label="Promoci
 function html(f,st){if(f.tipo==="banner")return htmlBanner(f,st);return '<section class="fl" aria-label="Combo flash: '+f.titulo+'"><div class="fl-stars" aria-hidden="true"></div>'
  +'<svg class="fl-moon" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 8a26 26 0 1 0 12 34A22 22 0 0 1 44 8z" fill="#FFE29A"/></svg>'
  +'<div class="fl-head"><span class="fl-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>COMBO FLASH</span><span class="fl-win">Solo de '+hora(f.inicio)+' a '+hora(f.fin)+'</span></div>'
- +'<div class="fl-body"><div class="fl-photo'+(f.fade?" fl-fade":"")+'"><img src="'+f.foto+'" alt="'+f.alt+'" width="700" height="522"><span class="fl-sticker">¡Solo<br>2 horas!</span></div>'
+ +'<div class="fl-body"><div class="fl-photo'+(f.fade?" fl-fade":"")+(f.stR?" fl-str":"")+'"><img src="'+f.foto+'" alt="'+f.alt+'" width="700" height="522"><span class="fl-sticker">¡Solo<br>2 horas!</span></div>'
  +'<div class="fl-info"><h3>'+f.titulo+'</h3><p>'+f.detalle+'</p><div class="fl-price"><small>todo por</small><strong>'+f.precio+'</strong></div>'
  +'<div class="fl-count"><span class="fl-lbl"></span><div class="fl-boxes"><div><b data-h>00</b><small>horas</small></div><i>:</i><div><b data-m>00</b><small>min</small></div><i>:</i><div><b data-s>00</b><small>seg</small></div></div></div>'
  +'<p class="fl-ask">Pídelo en caja mientras dure el cronómetro.</p></div></div></section>'}
