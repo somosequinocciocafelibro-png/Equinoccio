@@ -565,6 +565,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 .fl-bandesc{display:grid;gap:.7rem;align-items:center}
 .fl-big{display:flex;flex-direction:column;align-items:center;line-height:1}
 .fl-big strong{font:900 clamp(4.2rem,24vw,6.5rem)/.9 var(--f-body,system-ui);color:#fff;text-shadow:0 0 16px #F6C65B,0 0 36px rgba(246,198,91,.8);animation:flBeat 1.3s ease-in-out infinite}
+.fl-big.fl-long strong{font-size:clamp(2.6rem,15vw,4.4rem)}
+.flash-slot .fl+.fl{margin-top:.8rem}
 .fl-big span{font:900 1rem var(--f-body,system-ui);letter-spacing:.2em;color:#FFD27A;margin-top:.2rem}
 .fl-bantxt h3{font:400 clamp(1.5rem,6vw,2.1rem)/1.1 var(--f-display,var(--serif,serif));color:#FFE29A;margin:0 0 .4rem;text-shadow:0 0 18px rgba(255,210,122,.55)}
 .fl-bantxt p{margin:0;font-size:1.05rem;line-height:1.4;color:#f1ebff}.fl-bantxt b{color:#fff}
@@ -1041,10 +1043,15 @@ el.addEventListener("click",tog);el.addEventListener("keydown",function(e){if((e
 /* ---- Combos flash: aparecen solos en su horario (hora de Bogotá), con cuenta regresiva ---- */
 (function(){
 /* dias: 0=domingo ... 6=sábado · desde/hasta: "AAAA-MM-DD" (opcional) · avisoMin: minutos antes para mostrar "Empieza en" */
-var FLASHES=[{id:"croissant-soda",inicio:"12:00",fin:"14:00",dias:[0,1,2,3,4,5,6],desde:null,hasta:null,avisoMin:180,
+var FLASHES=[{id:"pan-bono-hoy",tipo:"banner",inicio:"00:00",fin:"23:59",dias:[0,1,2,3,4,5,6],desde:"2026-12-02",hasta:"2026-12-02",avisoMin:0,sinCuenta:true,
+ badge:"SOLO HOY",win:"Miércoles 2 de diciembre",bigA:"GRATIS",bigB:"PAN DE BONO",h:"Combo Frozen o Combo Caperucita Roja",p:"Lleva cualquiera de estos dos combos y recibe un <b>pan de bono pequeño de cortesía</b> de la casa.",label:"Promo de hoy: pan de bono de cortesía con el combo Frozen o Caperucita Roja"},
+{id:"croissant-soda",inicio:"12:00",fin:"14:00",dias:[0,1,2,3,4,5,6],desde:null,hasta:null,avisoMin:180,
  titulo:"Croissant + Soda",detalle:"Croissant de jamón y queso + Soda de 350 ml a elección",precio:"$16.000",
  foto:"assets/combos/sodas-croissant-flash.jpg",stR:true,alt:"Croissant de jamón y queso junto a tres sodas artesanales de Equinoccio frente a la chimenea"},
-{id:"volante10",tipo:"banner",inicio:"00:00",fin:"18:00",dias:[0,1,2,3,4,5,6],desde:"2026-11-29",hasta:"2026-11-29",avisoMin:0}];
+{id:"cine-navidad",tipo:"banner",inicio:"00:00",fin:"20:00",dias:[0,1,2,3,4,5,6],desde:"2026-12-02",hasta:"2026-12-04",avisoMin:0,sinCuenta:true,
+ badge:"EVENTO",win:"Viernes 4 de diciembre · 6:00 a 8:00 p. m.",bigA:"CINE",bigB:"NAVIDEÑO",h:"Noche de película de Navidad",p:"Home Alone o El Grinch, en el <b>Salón Equinoccio</b>. <b>Crispetas de cortesía</b> mientras ves la película (solo en el salón).",label:"Evento: noche de cine navideño el viernes 4 de diciembre de 6 a 8 p. m."},
+{id:"volante10",tipo:"banner",inicio:"00:00",fin:"18:00",dias:[0,1,2,3,4,5,6],desde:"2026-11-29",hasta:"2026-11-29",avisoMin:0,
+ badge:"PROMO FLASH",win:"Solo hoy · hasta las 6:00 p. m.",bigA:"10%",bigB:"DE DESCUENTO",h:"¿Tienes el volante que te dimos en la calle?",p:"Preséntalo en caja y obtén <b>10% de descuento en cualquiera de nuestros combos literarios</b>.",label:"Promoción flash: 10% de descuento en combos con el volante"}];
 var slots=["flash-home","flash-carta"].map(function(i){return document.getElementById(i)}).filter(Boolean);if(!slots.length)return;
 var DIAS={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
 function hm(t){var a=t.split(":");return (+a[0])*3600+(+a[1])*60}
@@ -1055,10 +1062,10 @@ function ahora(){var f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota
 function estado(f,n){if(f.dias.indexOf(n.dia)<0)return null;if(f.desde&&n.fecha<f.desde)return null;if(f.hasta&&n.fecha>f.hasta)return null;
  var a=hm(f.inicio),b=hm(f.fin);if(n.seg>=b)return null;if(n.seg>=a)return {k:"on",left:b-n.seg};
  if(a-n.seg<=f.avisoMin*60)return {k:"soon",left:a-n.seg};return null}
-function htmlBanner(f,st){return '<section class="fl fl-ban" aria-label="Promoción flash: 10% de descuento en combos con el volante"><div class="fl-stars" aria-hidden="true"></div>'
- +'<div class="fl-head"><span class="fl-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>PROMO FLASH</span><span class="fl-win">Solo hoy · hasta las 6:00 p. m.</span></div>'
- +'<div class="fl-bandesc"><div class="fl-big"><strong>10%</strong><span>DE DESCUENTO</span></div><div class="fl-bantxt"><h3>¿Tienes el volante que te dimos en la calle?</h3><p>Preséntalo en caja y obtén <b>10% de descuento en cualquiera de nuestros combos literarios</b>.</p></div></div>'
- +'<div class="fl-count"><span class="fl-lbl"></span><div class="fl-boxes"><div><b data-h>00</b><small>horas</small></div><i>:</i><div><b data-m>00</b><small>min</small></div><i>:</i><div><b data-s>00</b><small>seg</small></div></div></div></section>'}
+function htmlBanner(f,st){return '<section class="fl fl-ban" aria-label="'+f.label+'"><div class="fl-stars" aria-hidden="true"></div>'
+ +'<div class="fl-head"><span class="fl-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>'+f.badge+'</span><span class="fl-win">'+f.win+'</span></div>'
+ +'<div class="fl-bandesc"><div class="fl-big'+(f.bigA.length>4?' fl-long':'')+'"><strong>'+f.bigA+'</strong><span>'+f.bigB+'</span></div><div class="fl-bantxt"><h3>'+f.h+'</h3><p>'+f.p+'</p></div></div>'
+ +(f.sinCuenta?'':'<div class="fl-count"><span class="fl-lbl"></span><div class="fl-boxes"><div><b data-h>00</b><small>horas</small></div><i>:</i><div><b data-m>00</b><small>min</small></div><i>:</i><div><b data-s>00</b><small>seg</small></div></div></div>')+'</section>'}
 function html(f,st){if(f.tipo==="banner")return htmlBanner(f,st);return '<section class="fl" aria-label="Combo flash: '+f.titulo+'"><div class="fl-stars" aria-hidden="true"></div>'
  +'<svg class="fl-moon" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 8a26 26 0 1 0 12 34A22 22 0 0 1 44 8z" fill="#FFE29A"/></svg>'
  +'<div class="fl-head"><span class="fl-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>COMBO FLASH</span><span class="fl-win">Solo de '+hora(f.inicio)+' a '+hora(f.fin)+'</span></div>'
@@ -1068,14 +1075,14 @@ function html(f,st){if(f.tipo==="banner")return htmlBanner(f,st);return '<sectio
  +'<p class="fl-ask">Pídelo en caja mientras dure el cronómetro.</p></div></div></section>'}
 var cache={};
 function tick(){var n;try{n=ahora()}catch(e){return}
- var act=null,st=null;for(var i=0;i<FLASHES.length;i++){st=estado(FLASHES[i],n);if(st){act=FLASHES[i];break}}
- var key=act?act.id+":"+st.k:"";
+ var acts=[],sts=[];for(var i=0;i<FLASHES.length;i++){var st=estado(FLASHES[i],n);if(st){acts.push(FLASHES[i]);sts.push(st)}}
+ var key=acts.map(function(f,i){return f.id+":"+sts[i].k}).join("|");
  slots.forEach(function(sl){
-  if(cache[sl.id]!==key){cache[sl.id]=key;sl.innerHTML=act?html(act,st):""}
-  if(!act)return;var t=st.left,h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60,root=sl.firstChild;
-  root.querySelector("[data-h]").textContent=p2(h);root.querySelector("[data-m]").textContent=p2(m);root.querySelector("[data-s]").textContent=p2(s);
-  root.querySelector(".fl-lbl").textContent=st.k==="on"?"Termina en":"Empieza en";
-  root.classList.toggle("fl-soon",st.k==="soon");root.classList.toggle("fl-hot",st.k==="on"&&t<600);
+  if(cache[sl.id]!==key){cache[sl.id]=key;sl.innerHTML=acts.map(function(f,i){return html(f,sts[i])}).join("")}
+  acts.forEach(function(f,i){var root=sl.children[i];if(!root||f.sinCuenta)return;var st=sts[i],t=st.left,h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+   root.querySelector("[data-h]").textContent=p2(h);root.querySelector("[data-m]").textContent=p2(m);root.querySelector("[data-s]").textContent=p2(s);
+   root.querySelector(".fl-lbl").textContent=st.k==="on"?"Termina en":"Empieza en";
+   root.classList.toggle("fl-soon",st.k==="soon");root.classList.toggle("fl-hot",st.k==="on"&&t<600)})
  })}
 tick();setInterval(tick,1000);})();
 
