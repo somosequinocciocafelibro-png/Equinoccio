@@ -103,7 +103,8 @@ p{margin:0}
 .brand{position:relative}.brand .xhat{width:46px;left:-3px;top:-13px;transform:rotate(14deg) scaleX(-1)}
 #bv .bv-seal-wrap .xhat{width:60%;left:auto;right:4%;top:-16%;transform:rotate(10deg) scaleX(-1);z-index:4}
 .carta-hero .ch-logo{padding-top:3rem}
-.xl{position:relative;display:block;width:100%;max-width:470px}.xl img{display:block;width:100%}
+.xl{position:relative;display:block;width:100%;max-width:470px;margin-inline:auto}
+@media (max-width:760px){.xl{max-width:300px}}.xl img{display:block;width:100%}
 .xl .xhat{width:50%;left:auto;right:11%;top:-11%;transform:rotate(10deg) scaleX(-1)}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
 .brand img{width:40px;height:auto}
@@ -1175,7 +1176,7 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () =
 /* ---- Estrellas que destellan en el fondo ---- */
 (function(){
   const c = document.getElementById("cosmos-stars"); if (!c) return;
-  const x = c.getContext("2d"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const x = c.getContext("2d"), reduce = false; /* estrellas y fugaces siempre activas, como la luna y el sol */
   let stars = [], w = 0, h = 0, col1 = "#999", col2 = "#c90", raf = 0;
   function colors(){ const cs = getComputedStyle(document.documentElement); col1 = cs.getPropertyValue("--star").trim() || col1; col2 = cs.getPropertyValue("--star2").trim() || col2; }
   function size(){
