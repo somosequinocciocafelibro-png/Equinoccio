@@ -1250,5 +1250,24 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () =
 })();
 </script>
 
+<canvas id="nieve" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40"></canvas>
+<script>
+/* Nieve de Navidad: copos suaves que caen sobre la página (se apaga con "reducir movimiento") */
+(function(){
+var c=document.getElementById("nieve");if(!c)return;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.remove();return}
+var x=c.getContext("2d"),W=0,H=0,D=Math.min(devicePixelRatio||1,2),F=[],t=0,run=true;
+function size(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+ var n=Math.round(Math.min(110,Math.max(40,W*H/14000)));while(F.length<n)F.push(mk(true));F.length=n}
+function mk(r){var z=Math.random();return {x:Math.random()*W,y:r?Math.random()*H:-10,r:1+z*3.2,v:.35+z*1.15,s:Math.random()*6.28,w:.4+Math.random()*.9,o:.45+z*.5}}
+function draw(){if(!run)return;t+=.016;x.clearRect(0,0,W,H);
+ for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.s+=.012*f.w;var dx=Math.sin(f.s)*f.w*.8+Math.sin(t*.6)*.25;f.x+=dx;
+  if(f.y>H+8||f.x<-12||f.x>W+12){F[i]=mk(false);F[i].x=Math.random()*W;continue}
+  x.beginPath();x.fillStyle="rgba(255,255,255,"+f.o+")";x.shadowColor="rgba(120,160,230,.55)";x.shadowBlur=f.r*1.6;x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
+ requestAnimationFrame(draw)}
+document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run)requestAnimationFrame(draw)});
+size();addEventListener("resize",size);requestAnimationFrame(draw);
+})();
+</script>
 </body>
 </html>
