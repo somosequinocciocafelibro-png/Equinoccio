@@ -55,6 +55,12 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* El fondo de la luna y el sol se mueve siempre (muy lento y suave), incluso si el equipo tiene las animaciones desactivadas */
+.cosmos .moon{animation:moon-sway 18s ease-in-out infinite!important}
+.cosmos .sun{animation:sun-float 20s ease-in-out infinite!important}
+.sun .rays{animation:sun-spin 90s linear infinite!important}
+.sun .flame{animation:flame 6s ease-in-out infinite!important}
+.moon .mh{animation:hair 12s ease-in-out infinite!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:var(--s-body);line-height:1.6;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -1263,7 +1269,7 @@ function mk(r){var z=Math.random();return {x:Math.random()*W,y:r?Math.random()*H
 function draw(){if(!run)return;t+=.016;x.clearRect(0,0,W,H);
  for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*(calm?.45:1);f.s+=.012*f.w*(calm?.5:1);var dx=Math.sin(f.s)*f.w*.8+Math.sin(t*.6)*.25;f.x+=dx;
   if(f.y>H+8||f.x<-12||f.x>W+12){F[i]=mk(false);F[i].x=Math.random()*W;continue}
-  x.beginPath();x.fillStyle="rgba(255,255,255,"+f.o+")";x.shadowColor="rgba(120,160,230,.55)";x.shadowBlur=f.r*1.6;x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
+  x.beginPath();x.fillStyle="rgba(255,255,255,"+f.o+")";x.strokeStyle="rgba(130,165,230,.35)";x.lineWidth=1;x.arc(f.x,f.y,f.r,0,6.283);x.fill();x.stroke()}
  requestAnimationFrame(draw)}
 document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run)requestAnimationFrame(draw)});
 size();addEventListener("resize",size);requestAnimationFrame(draw);
