@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Del sorbo al libro · Prototipo · Equinoccio</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--noche:#16223A;--noche2:#22314F;--oro:#F6C65B;--hueso:#FBF6EE}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1200px 700px at 70% -10%,#2d4270 0,transparent 60%),var(--noche);color:var(--hueso);font:400 1rem/1.5 "Nunito Sans",system-ui,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.top{display:flex;align-items:center;gap:.7rem;padding:1rem 1.1rem;max-width:980px;margin:0 auto}
+.top img{width:46px;height:auto}.top b{font:400 1.2rem "Young Serif",serif}.top small{display:block;letter-spacing:.2em;font-size:.65rem;opacity:.75}
+.top .back{margin-left:auto;font-weight:800;font-size:.85rem;border:1.5px solid rgba(255,255,255,.5);padding:.45rem .85rem;border-radius:999px}
+.intro{max-width:620px;margin:1.2rem auto .5rem;padding:0 1.1rem;text-align:center}
+.intro h1{font:400 clamp(1.9rem,7vw,3rem)/1.1 "Young Serif",serif;color:var(--oro)}
+.intro p{margin-top:.6rem;opacity:.85}
+.chapter{position:relative;max-width:760px;margin:3.5rem auto 4rem;padding:0 1.1rem}
+.chapter svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.chapter path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+.chapter path.ghost{stroke:rgba(255,255,255,.12);filter:none;stroke-dasharray:2 9}
+.prod{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:2.4rem}
+.prod .ph{width:min(58vw,230px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.prod img{width:100%;height:100%;object-fit:cover;display:block}
+.prod h2{font:400 clamp(1.6rem,6vw,2.3rem)/1.1 "Young Serif",serif;margin-top:.9rem}
+.prod p{opacity:.8;font-size:.95rem;margin-top:.2rem}
+.node{position:relative;z-index:1;display:flex;align-items:center;gap:1rem;width:78%;margin:0 0 3rem;opacity:0;transform:translateY(18px) scale(.94);transition:opacity .6s ease,transform .6s ease}
+.node.on{opacity:1;transform:none}
+.node.r{margin-left:auto;flex-direction:row-reverse;text-align:right}
+.node .ph{flex:none;width:clamp(96px,26vw,150px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid var(--oro);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.node img{width:100%;height:100%;object-fit:cover;display:block}
+.node h3{font:400 clamp(1.05rem,4vw,1.4rem)/1.15 "Young Serif",serif;color:var(--oro)}
+.node .mix{font-size:.88rem;opacity:.9;margin-top:.2rem}.node .mix b{color:#fff}
+.node .pr{display:inline-block;margin-top:.35rem;font-weight:800;background:var(--oro);color:#3B2A20;padding:.15rem .6rem;border-radius:999px;font-size:.92rem}
+.fin{text-align:center;padding:1rem 1.1rem 4rem}
+.fin a{display:inline-block;background:var(--oro);color:#3B2A20;font-weight:800;padding:.8rem 1.4rem;border-radius:999px}
+.note{max-width:620px;margin:0 auto;padding:0 1.1rem 2rem;text-align:center;font-size:.8rem;opacity:.6}
+</style>
+</head>
+<body>
+<header class="top"><img src="/assets/navidad/logo-navideno-s.webp?v=4" alt="" width="46" height="38"><div><b>Equinoccio</b><small>CAFÉ LIBRO</small></div><a class="back" href="/#carta">Ver la carta</a></header>
+<section class="intro"><h1>Del sorbo al libro</h1><p>Elige lo que te gusta tomar y sigue la línea: te lleva al combo literario donde se encuentra con su historia.</p></section>
+<main id="chapters"></main>
+<div class="fin"><a href="/#carta">Ver la carta completa</a></div>
+<p class="note">Prototipo de menú creativo · Equinoccio Café Libro</p>
+<script>
+var DATA=[
+ {t:"Cappuccino",d:"Espresso, leche y espuma cremosa.",img:"/assets/menu/cappuccino.jpg",pos:"50% 50%",
+  c:[{n:"Sherlock Holmes",img:"/assets/combos/sherlock.jpg",drink:"Cappuccino con chocolate",bite:"Quiche artesanal",p:"$24.000"}]},
+ {t:"Sodas artesanales",d:"Frutales, con gas y escarchadas.",img:"/assets/menu/sodas.jpg",pos:"50% 50%",
+  c:[{n:"Las Mil y Una Noches",img:"/assets/combos/mil-y-una-noches.jpg",drink:"Soda Noche de Insomnio",bite:"Pastel de espinaca y ricotta",p:"$16.000"},
+     {n:"Peter Pan",img:"/assets/combos/peterpan.jpg",drink:"Soda Bosque Tropical",bite:"Croissant integral",p:"$17.000"},
+     {n:"Star Wars",img:"/assets/combos/starwars.jpg",drink:"Soda Eclipse Azul",bite:"Flauta de chocolate",p:"$20.000"},
+     {n:"Shrek · Felices para Siempre",img:"/assets/combos/shrek.jpg",drink:"Soda Pasión",bite:"Croissant bicolor de frutos rojos",p:"$20.500"}]},
+ {t:"Malteadas",d:"Cremosas y frías, para grandes y pequeños.",img:"/assets/combos/caperucita.jpg",pos:"72% 45%",
+  c:[{n:"Frozen",img:"/assets/combos/frozen.jpg",drink:"Malteada Frozen",bite:"Rollo de canela pequeño",p:"$14.000"},
+     {n:"Caperucita Roja",img:"/assets/combos/caperucita.jpg",drink:"Malteada de vainilla",bite:"Croissant de frutos rojos",p:"$16.500"},
+     {n:"Hansel y Gretel",img:"/assets/combos/hansel-oreo.jpg",drink:"Malteada de vainilla",bite:"Hojaldre con mantequilla de chocolate y Oreo",p:"$14.000"}]}
+];
+var root=document.getElementById("chapters"),chs=[];
+DATA.forEach(function(ch){
+ var s=document.createElement("section");s.className="chapter";
+ var h='<svg aria-hidden="true"><path class="ghost"></path><path class="line"></path></svg>'
+ +'<div class="prod"><div class="ph"><img src="'+ch.img+'" alt="" style="object-position:'+ch.pos+'"></div><h2>'+ch.t+'</h2><p>'+ch.d+'</p></div>';
+ ch.c.forEach(function(c,i){h+='<a class="node '+(i%2?'l':'r')+'" href="/#carta"><div class="ph"><img src="'+c.img+'" alt="" loading="lazy"></div><div><h3>'+c.n+'</h3><p class="mix"><b>'+c.drink+'</b> + '+c.bite+'</p><span class="pr">'+c.p+'</span></div></a>'});
+ s.innerHTML=h;root.appendChild(s);chs.push(s)});
+// node.r goes to the right; .l left (default). Fix: first combo goes left.
+chs.forEach(function(s){s.querySelectorAll(".node").forEach(function(n,i){n.classList.toggle("r",i%2===1)})});
+var geo=[];
+function build(){
+ geo=chs.map(function(s){
+  var box=s.getBoundingClientRect(),y0=window.scrollY+box.top,pts=[];
+  var ph=s.querySelector(".prod .ph").getBoundingClientRect(),pb=s.querySelector(".prod").getBoundingClientRect();
+  pts.push([ph.left-box.left+ph.width/2,pb.bottom-box.top+4]);
+  s.querySelectorAll(".node").forEach(function(n){var p=n.querySelector(".ph").getBoundingClientRect();pts.push([p.left-box.left+p.width/2,p.top-box.top+p.height/2])});
+  var d="M"+pts[0][0]+" "+pts[0][1];
+  for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],m=(a[1]+b[1])/2;d+=" C"+a[0]+" "+m+" "+b[0]+" "+m+" "+b[0]+" "+b[1]}
+  var pl=s.querySelector("path.line"),gh=s.querySelector("path.ghost");pl.setAttribute("d",d);gh.setAttribute("d",d);
+  var L=pl.getTotalLength();pl.style.strokeDasharray=L;
+  var at=pts.slice(1).map(function(p){var best=L;for(var l=0;l<=L;l+=6){var q=pl.getPointAtLength(l);if(q.y>=p[1]-30){best=l;break}}return best});
+  return {s:s,pl:pl,L:L,at:at,nodes:s.querySelectorAll(".node"),y0:y0,h:box.height}});
+ draw()}
+function draw(){
+ var vy=window.scrollY+window.innerHeight*0.72;
+ geo.forEach(function(g){
+  var top=g.y0+g.s.querySelector(".prod").offsetHeight*0.6,pr=Math.max(0,Math.min(1,(vy-top)/(g.h-g.s.querySelector(".prod").offsetHeight*0.6)));
+  var len=g.L*pr;g.pl.style.strokeDashoffset=g.L-len;
+  g.nodes.forEach(function(n,i){n.classList.toggle("on",len>=g.at[i]-20)})})}
+window.addEventListener("scroll",draw,{passive:true});
+window.addEventListener("resize",function(){build()});
+window.addEventListener("load",function(){build();setTimeout(build,600)});
+var imgs=document.images;for(var i=0;i<imgs.length;i++)imgs[i].addEventListener("load",function(){build()});
+</script>
+</body>
+</html>
