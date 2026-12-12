@@ -1212,32 +1212,42 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () =
   }
   /* ---- Trineo de Papá Noel con renos (reemplaza la estrella fugaz) ---- */
   const shoots = [];
-  let actx = null;
+  let actx = null, muted = false;
+  try{ muted = localStorage.getItem("eq-bells") === "off"; }catch(e){}
   function unlockAudio(){
     try{
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       if (!actx) actx = new AC();
-      if (actx.state === "suspended") actx.resume();
+      if (actx.state !== "running") actx.resume();
     }catch(e){}
   }
-  ["pointerdown","pointerup","touchstart","touchend","mousedown","keydown","click"].forEach(ev => addEventListener(ev, unlockAudio, {passive:true}));
-  function jingle(dur){
+  ["pointerdown","pointerup","touchstart","touchend","mousedown","keydown","click"].forEach(ev => addEventListener(ev, unlockAudio, {passive:true, capture:true}));
+  async function jingle(dur){
     try{
-      if (!actx || actx.state !== "running") return;
+      if (muted) return; unlockAudio(); if (!actx) return;
+      if (actx.state !== "running") await Promise.race([actx.resume(), new Promise(r => setTimeout(r, 400))]);
+      if (actx.state !== "running") return;
       const t0 = actx.currentTime + .05, notes = [2349,2637,3136,3520,4186];
+      const master = actx.createGain(); master.gain.value = 1; master.connect(actx.destination);
       let t = 0;
       while (t < dur/1000){
-        const f = notes[(Math.random()*notes.length)|0], env = Math.sin(Math.PI*Math.min(1, t/(dur/1000))), peak = .09*(.3+.7*env);
+        const f = notes[(Math.random()*notes.length)|0], env = Math.sin(Math.PI*Math.min(1, t/(dur/1000))), peak = .14*(.3+.7*env);
         [[1,1],[2.76,.45],[5.4,.2]].forEach(([m,a]) => {
           const o = actx.createOscillator(), g = actx.createGain();
           o.type = "sine"; o.frequency.value = f*m;
-          g.gain.setValueAtTime(0, t0+t); g.gain.linearRampToValueAtTime(peak*a, t0+t+.004); g.gain.exponentialRampToValueAtTime(.0001, t0+t+.45);
-          o.connect(g); g.connect(actx.destination); o.start(t0+t); o.stop(t0+t+.5);
+          g.gain.setValueAtTime(0, t0+t); g.gain.linearRampToValueAtTime(peak*a, t0+t+.004); g.gain.exponentialRampToValueAtTime(.0001, t0+t+.5);
+          o.connect(g); g.connect(master); o.start(t0+t); o.stop(t0+t+.55);
         });
         t += .07 + Math.random()*.09;
       }
     }catch(e){}
   }
+  /* botón de campana: activar / silenciar cascabeles */
+  const bb = document.createElement("button"); bb.type = "button";
+  bb.style.cssText = "position:fixed;left:14px;bottom:14px;z-index:46;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(34,49,79,.85);color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)";
+  function bbUpdate(){ bb.textContent = muted ? "🔕" : "🔔"; bb.setAttribute("aria-label", muted ? "Activar sonido de cascabeles" : "Silenciar sonido de cascabeles"); bb.title = bb.getAttribute("aria-label"); }
+  bb.addEventListener("click", () => { muted = !muted; try{ localStorage.setItem("eq-bells", muted ? "off" : "on"); }catch(e){} bbUpdate(); if (!muted) jingle(1100); });
+  bbUpdate(); document.body.appendChild(bb);
   function reindeer(rx, ph, t, lead, body){
     x.save(); x.translate(rx, 0);
     x.strokeStyle = body; x.lineCap = "round"; x.lineWidth = 3;
