@@ -1220,14 +1220,14 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () =
       if (actx.state === "suspended") actx.resume();
     }catch(e){}
   }
-  ["pointerdown","touchstart","keydown","click"].forEach(ev => addEventListener(ev, unlockAudio, {passive:true}));
+  ["pointerdown","pointerup","touchstart","touchend","mousedown","keydown","click"].forEach(ev => addEventListener(ev, unlockAudio, {passive:true}));
   function jingle(dur){
     try{
       if (!actx || actx.state !== "running") return;
       const t0 = actx.currentTime + .05, notes = [2349,2637,3136,3520,4186];
       let t = 0;
       while (t < dur/1000){
-        const f = notes[(Math.random()*notes.length)|0], env = Math.sin(Math.PI*Math.min(1, t/(dur/1000))), peak = .035*(.25+.75*env);
+        const f = notes[(Math.random()*notes.length)|0], env = Math.sin(Math.PI*Math.min(1, t/(dur/1000))), peak = .09*(.3+.7*env);
         [[1,1],[2.76,.45],[5.4,.2]].forEach(([m,a]) => {
           const o = actx.createOscillator(), g = actx.createGain();
           o.type = "sine"; o.frequency.value = f*m;
