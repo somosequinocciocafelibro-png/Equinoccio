@@ -1206,36 +1206,107 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () =
     drawShoots(t);
     if (!reduce) raf = requestAnimationFrame(draw);
   }
+  /* ---- Trineo de Papá Noel con renos (reemplaza la estrella fugaz) ---- */
   const shoots = [];
+  let actx = null;
+  function unlockAudio(){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      if (!actx) actx = new AC();
+      if (actx.state === "suspended") actx.resume();
+    }catch(e){}
+  }
+  ["pointerdown","touchstart","keydown","click"].forEach(ev => addEventListener(ev, unlockAudio, {passive:true}));
+  function jingle(dur){
+    try{
+      if (!actx || actx.state !== "running") return;
+      const t0 = actx.currentTime + .05, notes = [2349,2637,3136,3520,4186];
+      let t = 0;
+      while (t < dur/1000){
+        const f = notes[(Math.random()*notes.length)|0], env = Math.sin(Math.PI*Math.min(1, t/(dur/1000))), peak = .035*(.25+.75*env);
+        [[1,1],[2.76,.45],[5.4,.2]].forEach(([m,a]) => {
+          const o = actx.createOscillator(), g = actx.createGain();
+          o.type = "sine"; o.frequency.value = f*m;
+          g.gain.setValueAtTime(0, t0+t); g.gain.linearRampToValueAtTime(peak*a, t0+t+.004); g.gain.exponentialRampToValueAtTime(.0001, t0+t+.45);
+          o.connect(g); g.connect(actx.destination); o.start(t0+t); o.stop(t0+t+.5);
+        });
+        t += .07 + Math.random()*.09;
+      }
+    }catch(e){}
+  }
+  function reindeer(rx, ph, t, lead, body){
+    x.save(); x.translate(rx, 0);
+    x.strokeStyle = body; x.lineCap = "round"; x.lineWidth = 3;
+    [[-9,0],[-6,1.6],[8,3.2],[11,4.8]].forEach(([hx,o]) => {
+      const sw = Math.sin(t/1000*11 + ph + o);
+      x.beginPath(); x.moveTo(hx,-4); x.lineTo(hx + 7 + sw*7, 5 - Math.abs(sw)*3); x.stroke();
+    });
+    x.fillStyle = body;
+    x.beginPath(); x.ellipse(0,-9,15,7,-.1,0,6.28); x.fill();
+    x.lineWidth = 5; x.beginPath(); x.moveTo(10,-12); x.lineTo(17,-22); x.stroke();
+    x.beginPath(); x.ellipse(21,-23,6,3.6,.5,0,6.28); x.fill();
+    x.lineWidth = 1.6; x.strokeStyle = "#e8c27a";
+    x.beginPath(); x.moveTo(17,-26); x.lineTo(13,-36); x.moveTo(15,-31); x.lineTo(19,-35); x.moveTo(15,-27); x.lineTo(9,-31); x.stroke();
+    if (lead){
+      const pulse = .75 + .25*Math.sin(t/110);
+      const g = x.createRadialGradient(26,-23,0,26,-23,11); g.addColorStop(0,"rgba(255,70,50,"+pulse+")"); g.addColorStop(1,"rgba(255,70,50,0)");
+      x.fillStyle = g; x.beginPath(); x.arc(26,-23,11,0,6.28); x.fill();
+      x.fillStyle = "#ff3b2e"; x.beginPath(); x.arc(26.5,-23,2.4,0,6.28); x.fill();
+    }
+    x.restore();
+  }
+  function sleigh(t, body){
+    // arneses
+    x.strokeStyle = "#e8c27a"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(2,-9); x.lineTo(58,-9); x.lineTo(104,-9); x.stroke();
+    reindeer(104, 0, t, true, body); reindeer(58, 1.3, t, false, body);
+    // trineo
+    x.fillStyle = "#c8202b"; x.beginPath(); x.moveTo(-66,-26); x.lineTo(-66,-8); x.quadraticCurveTo(-64,4,-48,4); x.lineTo(-12,4); x.quadraticCurveTo(2,4,4,-16); x.lineTo(-6,-16); x.quadraticCurveTo(-8,-26,-22,-26); x.closePath(); x.fill();
+    x.strokeStyle = "#f4c95d"; x.lineWidth = 2.4; x.lineCap = "round";
+    x.beginPath(); x.moveTo(-70,12); x.lineTo(-4,12); x.quadraticCurveTo(12,12,12,-2); x.stroke();
+    x.beginPath(); x.moveTo(-50,4); x.lineTo(-50,12); x.moveTo(-16,4); x.lineTo(-16,12); x.stroke();
+    x.lineWidth = 1.6; x.beginPath(); x.moveTo(-64,-8); x.lineTo(-10,-8); x.stroke();
+    // saco de regalos
+    x.fillStyle = "#8a4b2a"; x.beginPath(); x.ellipse(-56,-34,13,11,-.2,0,6.28); x.fill();
+    x.fillStyle = "#f4c95d"; x.fillRect(-60,-27,8,2.4);
+    // Papá Noel
+    x.fillStyle = "#d62a35"; x.beginPath(); x.ellipse(-30,-33,9,10,0,0,6.28); x.fill();
+    x.fillStyle = "#f1c9a5"; x.beginPath(); x.arc(-28,-47,5.2,0,6.28); x.fill();
+    x.fillStyle = "#fff"; x.beginPath(); x.ellipse(-26,-43,5,4.6,.3,0,6.28); x.fill();
+    x.fillStyle = "#d62a35"; x.beginPath(); x.moveTo(-34,-50); x.quadraticCurveTo(-30,-62,-20,-56); x.lineTo(-23,-49); x.closePath(); x.fill();
+    x.fillStyle = "#fff"; x.beginPath(); x.arc(-19,-56,2.6,0,6.28); x.fill();
+    x.strokeStyle = "#d62a35"; x.lineWidth = 3.4; x.beginPath(); x.moveTo(-24,-35); x.lineTo(-12,-28); x.stroke();
+    // cascabeles dorados del arnés
+    for (let i = 0; i < 4; i++){ x.fillStyle = "#ffd96b"; x.beginPath(); x.arc(14 + i*14, -9 + Math.sin(t/90 + i)*2.2, 2.1, 0, 6.28); x.fill(); }
+  }
   function drawShoots(t){
     for (let i = shoots.length-1; i >= 0; i--){
       const m = shoots[i], k = (t - m.t0) / m.dur;
       if (k >= 1){ shoots.splice(i,1); continue; }
-      const e = 1 - Math.pow(1-k, 1.8), hx = m.x0 + m.dx*e, hy = m.y0 + m.dy*e, fade = k < .1 ? k/.1 : 1 - Math.pow((k-.1)/.9, 1.4);
-      const light = /^rgba?\(\s*(\d+)/.test(col1) ? +RegExp.$1 < 120 : false, core = light ? "#D9731A" : "#ffffff";
-      const T = .42, tx = hx - m.dx*T, ty = hy - m.dy*T;
-      // estela cónica: varias capas de más ancha/tenue a más fina/brillante
-      [[10,.2,col2],[6,.42,col2],[2.8,.95,core]].forEach(([lw,al,c]) => {
-        const g = x.createLinearGradient(tx,ty,hx,hy); g.addColorStop(0,"rgba(255,255,255,0)"); g.addColorStop(1,c);
-        x.globalAlpha = Math.max(0,fade)*al; x.strokeStyle = g; x.lineWidth = lw; x.lineCap = "round";
-        x.beginPath(); x.moveTo(tx,ty); x.lineTo(hx,hy); x.stroke();
-      });
-      // chispas que quedan en la estela
-      for (let j = 1; j <= 6; j++){ const q = j/7, px = hx - m.dx*T*q + Math.sin(j*7+m.t0)*5, py = hy - m.dy*T*q + Math.cos(j*5+m.t0)*5; x.globalAlpha = Math.max(0,fade)*(1-q)*.9; x.fillStyle = "#fff"; x.beginPath(); x.arc(px,py,2.4*(1-q)+.6,0,6.28); x.fill(); }
-      // cabeza con halo
-      const hg = x.createRadialGradient(hx,hy,0,hx,hy,26); hg.addColorStop(0,light ? "rgba(255,170,60,.95)" : "rgba(255,255,255,.95)"); hg.addColorStop(.35,col2); hg.addColorStop(1,"rgba(255,255,255,0)");
-      x.globalAlpha = Math.max(0,fade); x.fillStyle = hg; x.beginPath(); x.arc(hx,hy,26,0,6.28); x.fill();
-      x.fillStyle = light ? "#B8560F" : "#fff"; x.beginPath(); x.arc(hx,hy,4.2,0,6.28); x.fill();
+      const P = u => [ (1-u)*(1-u)*m.x0 + 2*(1-u)*u*m.cx + u*u*m.x1, (1-u)*(1-u)*m.y0 + 2*(1-u)*u*m.cy + u*u*m.y1 ];
+      const [px,py] = P(k), [qx,qy] = P(Math.min(1,k+.01)), dir = m.x1 > m.x0 ? 1 : -1;
+      const a = Math.atan2((qy-py)*dir, (qx-px)*dir), fade = k < .08 ? k/.08 : k > .92 ? (1-k)/.08 : 1;
+      const light = /^rgba?\(\s*(\d+)/.test(col1) ? +RegExp.$1 < 120 : false, body = light ? "#5a3520" : "#8a5a38";
+      // estela de destellos dorados
+      for (let j = 1; j <= 22; j++){
+        const [sx,sy] = P(Math.max(0, k - j*.011)), tw = .5 + .5*Math.sin(t/70 + j*2.3);
+        x.globalAlpha = fade*(1-j/23)*(.35+.65*tw); x.fillStyle = j%3 ? "#ffd96b" : "#fff";
+        x.beginPath(); x.arc(sx - dir*(j*1.5) + Math.sin(j*5+m.t0)*4, sy + Math.cos(j*3+m.t0)*5 + j*.6, 2.3*(1-j/26)+.5, 0, 6.28); x.fill();
+      }
+      x.save(); x.globalAlpha = fade; x.shadowColor = "rgba(255,200,90,.85)"; x.shadowBlur = 14;
+      x.translate(px,py); x.rotate(a); x.scale(dir*m.s, m.s); sleigh(t, body);
+      x.restore();
     }
   }
-  let lastShot = 0;
+  let lastShot = -1e5;
   window.shootingStar = function(){
-    if (reduce || document.hidden) return;
-    const now = performance.now(); if (now - lastShot < 900) return; lastShot = now;
-    const fromLeft = Math.random() < .5, sx = fromLeft ? w*(.05+Math.random()*.35) : w*(.6+Math.random()*.35);
-    const len = Math.min(w, 1100)*(.7+Math.random()*.25), ang = (fromLeft ? 1 : -1) * (.25 + Math.random()*.2) + (fromLeft ? 0 : Math.PI);
-    const sy = h*(.05+Math.random()*.3);
-    shoots.push({t0:now, dur:1500+Math.random()*500, x0:sx, y0:sy, dx:Math.cos(ang)*len, dy:Math.abs(Math.sin(ang))*len*.8});
+    if (reduce || document.hidden || shoots.length) return;
+    const now = performance.now(); if (now - lastShot < 3000) return; lastShot = now;
+    const fromLeft = Math.random() < .5, s = Math.max(.6, Math.min(1, w/1200)), pad = 260*s;
+    const x0 = fromLeft ? -pad : w + pad, x1 = fromLeft ? w + pad : -pad;
+    const y0 = h*(.22+Math.random()*.2), y1 = y0 - h*(.04+Math.random()*.08);
+    const dur = 5200 + Math.random()*800;
+    shoots.push({t0:now, dur, x0, y0, x1, y1, cx:(x0+x1)/2, cy:Math.min(y0,y1) - h*.12, s});
+    jingle(dur);
   };
   size(); raf = requestAnimationFrame(draw);
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (reduce) draw(0); }, 150); });
