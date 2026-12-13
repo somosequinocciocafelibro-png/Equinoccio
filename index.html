@@ -1229,11 +1229,12 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () =
       if (muted) return; unlockAudio(); if (!actx) return;
       if (actx.state !== "running") await Promise.race([actx.resume(), new Promise(r => setTimeout(r, 400))]);
       if (actx.state !== "running") return;
+      const vol = (matchMedia("(pointer:coarse)").matches || innerWidth < 820) ? .02 : .13; /* bajo en celular, más alto en PC */
       const t0 = actx.currentTime + .05, notes = [2349,2637,3136,3520,4186];
       const master = actx.createGain(); master.gain.value = 1; master.connect(actx.destination);
       let t = 0;
       while (t < dur/1000){
-        const f = notes[(Math.random()*notes.length)|0], env = Math.sin(Math.PI*Math.min(1, t/(dur/1000))), peak = .045*(.3+.7*env);
+        const f = notes[(Math.random()*notes.length)|0], env = Math.sin(Math.PI*Math.min(1, t/(dur/1000))), peak = vol*(.3+.7*env);
         [[1,1],[2.76,.45],[5.4,.2]].forEach(([m,a]) => {
           const o = actx.createOscillator(), g = actx.createGain();
           o.type = "sine"; o.frequency.value = f*m;
@@ -1323,9 +1324,13 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () =
     const now = performance.now(); if (now - lastShot < 3000) return; lastShot = now;
     const fromLeft = Math.random() < .5, s = Math.max(.9, Math.min(1.5, w/800)), pad = 300*s;
     const x0 = fromLeft ? -pad : w + pad, x1 = fromLeft ? w + pad : -pad;
-    const y0 = h*(.46+Math.random()*.08), y1 = y0 - h*(.03+Math.random()*.05);
+    const mode = (Math.random()*3)|0, R = (a,b) => h*(a+Math.random()*(b-a));
+    let y0, y1; /* 0 = casi horizontal, 1 = diagonal ascendente, 2 = diagonal descendente */
+    if (mode === 0){ y0 = R(.35,.6); y1 = y0 + R(-.05,.05); }
+    else if (mode === 1){ y0 = R(.62,.78); y1 = R(.22,.36); }
+    else { y0 = R(.22,.36); y1 = R(.62,.78); }
     const dur = 5200 + Math.random()*800;
-    shoots.push({t0:now, dur, x0, y0, x1, y1, cx:(x0+x1)/2, cy:Math.min(y0,y1) - h*.1, s});
+    shoots.push({t0:now, dur, x0, y0, x1, y1, cx:(x0+x1)/2, cy:(y0+y1)/2 - h*(mode ? .02 : .1) - Math.random()*h*.06, s});
     jingle(dur);
   };
   size(); raf = requestAnimationFrame(draw);
