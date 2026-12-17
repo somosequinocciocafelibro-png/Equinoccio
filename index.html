@@ -1263,6 +1263,16 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () =
   function bbUpdate(){ bb.textContent = muted ? "🔕" : "🔔"; bb.setAttribute("aria-label", muted ? "Activar sonido de cascabeles" : "Silenciar sonido de cascabeles"); bb.title = bb.getAttribute("aria-label"); }
   bb.addEventListener("click", () => { muted = !muted; try{ localStorage.setItem("eq-bells", muted ? "off" : "on"); }catch(e){} bbUpdate(); if (!muted) jingle(1100); });
   bbUpdate(); document.body.appendChild(bb);
+  /* Chrome solo deja sonar tras un clic/toque: avisar con un globo hasta la primera interacción */
+  (function(){
+    if (muted || (navigator.userActivation && navigator.userActivation.hasBeenActive)) return;
+    const tip = document.createElement("div"); tip.textContent = "Toca la pantalla para activar el sonido 🔔";
+    tip.style.cssText = "position:fixed;left:64px;bottom:20px;z-index:46;padding:7px 12px;border-radius:14px;background:rgba(34,49,79,.92);color:#fff;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none;transition:opacity .4s";
+    document.body.appendChild(tip);
+    const off = () => { tip.style.opacity = 0; setTimeout(() => tip.remove(), 500); ["pointerdown","keydown","touchstart","click"].forEach(ev => removeEventListener(ev, off, true)); };
+    ["pointerdown","keydown","touchstart","click"].forEach(ev => addEventListener(ev, off, {capture:true, passive:true}));
+    setTimeout(off, 15000);
+  })();
   function reindeer(rx, ph, t, lead, body){
     x.save(); x.translate(rx, 0);
     x.strokeStyle = body; x.lineCap = "round"; x.lineWidth = 3;
