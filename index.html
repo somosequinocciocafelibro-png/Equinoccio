@@ -1216,9 +1216,29 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () =
     }catch(e){}
   }
   ["pointerdown","pointerup","touchstart","touchend","mousedown","keydown","click"].forEach(ev => addEventListener(ev, unlockAudio, {passive:true, capture:true}));
+  /* sonido real de cascabeles (assets/audio/cascabeles.mp3); si falla, queda el sintetizado */
+  let bellEl = null, bellTimer = 0;
+  function bellVol(){ return (matchMedia("(pointer:coarse)").matches || innerWidth < 820) ? .25 : .7; } /* bajo en celular, más alto en PC */
+  function bells(dur){
+    try{
+      if (!bellEl){ bellEl = new Audio("assets/audio/cascabeles.mp3"); bellEl.preload = "auto"; bellEl.loop = true; }
+      clearInterval(bellTimer); bellEl.currentTime = 0;
+      const v = bellVol(); bellEl.volume = v;
+      const p = bellEl.play(); if (!p || !p.then) return false;
+      const t0 = performance.now();
+      bellTimer = setInterval(() => {
+        const left = dur - (performance.now() - t0);
+        if (left <= 0){ clearInterval(bellTimer); bellEl.pause(); return; }
+        bellEl.volume = Math.max(0, Math.min(v, v*left/900));
+      }, 60);
+      return p.then(() => true, () => false);
+    }catch(e){ return false; }
+  }
   async function jingle(dur){
     try{
-      if (muted) return; unlockAudio(); if (!actx) return;
+      if (muted) return;
+      if (await bells(dur)) return;
+      unlockAudio(); if (!actx) return;
       if (actx.state !== "running") await Promise.race([actx.resume(), new Promise(r => setTimeout(r, 400))]);
       if (actx.state !== "running") return;
       const vol = (matchMedia("(pointer:coarse)").matches || innerWidth < 820) ? .02 : .13; /* bajo en celular, más alto en PC */
