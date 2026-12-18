@@ -1067,7 +1067,10 @@ el.addEventListener("click",tog);el.addEventListener("keydown",function(e){if((e
 /* ---- Combos flash: aparecen solos en su horario (hora de Bogotá), con cuenta regresiva ---- */
 (function(){
 /* dias: 0=domingo ... 6=sábado · desde/hasta: "AAAA-MM-DD" (opcional) · avisoMin: minutos antes para mostrar "Empieza en" */
-var FLASHES=[{id:"santa-claus",inicio:"17:00",fin:"20:30",dias:[0,1,2,3,4,5,6],desde:"2026-12-16",hasta:"2026-12-16",avisoMin:180,
+var FLASHES=[{id:"chocolate-flauta",inicio:"17:00",fin:"20:30",dias:[0,1,2,3,4,5,6],desde:"2026-12-18",hasta:"2026-12-18",avisoMin:180,
+ titulo:"Chocolate caliente con malvaviscos + Flauta de chocolate",detalle:"Chocolate caliente con malvaviscos y una flauta de chocolate, para llevarlos juntos",precio:"$13.990",sticker:"¡Solo<br>hoy!",
+ foto:"assets/combos/chocolate-flauta-flash.jpg",alt:"Combo flash: chocolate caliente con malvaviscos y flauta de chocolate, por $13.990"},
+{id:"santa-claus",inicio:"17:00",fin:"20:30",dias:[0,1,2,3,4,5,6],desde:"2026-12-16",hasta:"2026-12-16",avisoMin:180,
  titulo:"Santa Claus",detalle:"Vaso de 150 ml de chocolate caliente con malvaviscos + una galleta casera Equinoccio con chips de chocolate",precio:"$10.000",sinSticker:true,
  foto:"assets/combos/santa-claus-flash.jpg",alt:"Combo flash Santa Claus navideño: chocolate caliente de 150 ml con malvaviscos y galleta casera con chips de chocolate, por $10.000"}];
 var slots=["flash-home","flash-carta"].map(function(i){return document.getElementById(i)}).filter(Boolean);if(!slots.length)return;
