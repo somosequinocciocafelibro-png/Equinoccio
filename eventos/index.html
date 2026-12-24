@@ -52,8 +52,30 @@ footer{padding:2rem 0 2.4rem;text-align:center;font-size:.92rem;color:#5a4538}
 .egal{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1rem}.egal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
 @media(max-width:620px){.egal{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.item{grid-template-columns:1fr;text-align:left}.item svg{width:84px;height:84px}.pr{text-align:left}.nav a{margin:0 .8rem 0 0}.top{align-items:flex-start}}
-</style></head>
+</style><style id="ecl-fx">
+#eclfx{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 50% 46%,rgba(34,49,79,.9),rgba(10,15,32,.94));opacity:0;animation:eclBg 3.9s ease-in-out forwards}
+#eclfx .stage{position:relative;width:min(46vw,190px);aspect-ratio:1;margin-top:-4vh}
+#eclfx .sun{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 38%,#FFF3C8,#F6C77E 45%,#E39A38 100%);box-shadow:0 0 40px 10px rgba(246,199,126,.55),0 0 110px 40px rgba(227,154,56,.3);animation:eclSun 3.9s ease-in-out forwards}
+#eclfx .moon{position:absolute;inset:-1%;width:102%;height:102%;border-radius:50%;background:radial-gradient(circle at 60% 40%,#1B2542,#060914 70%);box-shadow:inset 0 0 18px rgba(157,180,230,.25);transform:translateX(-210%);animation:eclMoon 3.9s cubic-bezier(.45,.05,.35,1) forwards}
+#eclfx .ring{position:absolute;inset:-6%;border-radius:50%;border:2px solid rgba(255,236,190,.0);opacity:0;animation:eclRing 3.9s ease-in-out forwards}
+#eclfx .gem{position:absolute;right:6%;top:18%;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 18px 8px #FFE9B0,0 0 50px 20px rgba(246,199,126,.8);opacity:0;animation:eclGem 3.9s ease-in forwards}
+#eclfx .tx{position:absolute;left:50%;top:calc(100% + 28px);transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;opacity:0;animation:eclTx 3.9s ease-in-out forwards}
+#eclfx .tx b{display:block;font:400 clamp(2rem,9vw,3.2rem)/1 "Young Serif",serif;color:#F6C77E;letter-spacing:.04em;text-shadow:0 0 22px rgba(246,199,126,.55)}
+#eclfx .tx span{display:block;margin-top:.45rem;font:800 .8rem "Nunito Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#E4ECFF}
+@keyframes eclBg{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes eclMoon{0%{transform:translateX(-210%)}16%{transform:translateX(-210%)}52%{transform:translateX(0)}66%{transform:translateX(0)}88%{transform:translateX(34%)}100%{transform:translateX(210%)}}
+@keyframes eclSun{0%{transform:scale(.9)}50%{transform:scale(1)}100%{transform:scale(1.04)}}
+@keyframes eclRing{0%,48%{opacity:0;border-color:rgba(255,236,190,0)}56%{opacity:1;border-color:rgba(255,236,190,.95);box-shadow:0 0 28px 8px rgba(246,199,126,.8),inset 0 0 22px rgba(246,199,126,.6)}74%{opacity:1;border-color:rgba(255,236,190,.7);box-shadow:0 0 50px 16px rgba(246,199,126,.6),inset 0 0 26px rgba(246,199,126,.5)}86%,100%{opacity:0}}
+@keyframes eclGem{0%,66%{opacity:0;transform:scale(.4)}72%{opacity:1;transform:scale(1.4)}84%{opacity:.8;transform:scale(.9)}100%{opacity:0}}
+@keyframes eclTx{0%,40%{opacity:0;transform:translate(-50%,8px)}56%,80%{opacity:1;transform:translate(-50%,0)}95%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#eclfx{display:none}}
+</style>
+</head>
 <body>
+<div id="eclfx" aria-hidden="true"><div class="stage"><div class="sun"></div><div class="ring"></div><div class="moon"></div><div class="gem"></div><div class="tx"><b>Eclipse</b><span>Salón de Equinoccio</span></div></div></div>
+<script>(function(){var e=document.getElementById("eclfx");if(!e)return;var go=true;try{if(matchMedia("(prefers-reduced-motion:reduce)").matches)go=false;if(go&&sessionStorage.getItem("eq-eclipse")){go=false}else if(go){sessionStorage.setItem("eq-eclipse","1")}}catch(x){}
+if(!go||location.hash==="#sin-eclipse"){e.remove();return}
+setTimeout(function(){e.remove()},4100);})();</script>
 <header><div class="wrap top">
 <a class="brand" href="/"><img src="/assets/navidad/logo-navideno-s.webp?v=4" alt="" width="62" height="52"><div><b>EQUINOCCIO</b><span>CAFÉ LIBRO · CAJICÁ</span></div></a>
 <nav class="nav"><a href="/#carta">Ver la carta</a><a href="/">Inicio</a></nav>
