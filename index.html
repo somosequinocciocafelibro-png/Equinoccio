@@ -1426,5 +1426,26 @@ document.addEventListener("visibilitychange",function(){run=!document.hidden;if(
 size();addEventListener("resize",size);requestAnimationFrame(draw);
 })();
 </script>
+<div id="feliz" role="dialog" aria-modal="true" aria-labelledby="feliz-t" hidden>
+  <div class="feliz-card">
+    <button type="button" class="feliz-x" aria-label="Cerrar mensaje">×</button>
+    <div class="feliz-ico" aria-hidden="true">🎄</div>
+    <h2 id="feliz-t">Feliz Navidad</h2>
+    <p class="feliz-de">les desea Equinoccio Café Libro</p>
+    <p class="feliz-tx">Que esta Navidad les regale pausas largas, tazas que abriguen el alma y páginas donde siempre quieran volver. Gracias por hacer de Equinoccio un punto de encuentro; les deseamos felices fiestas y un año lleno de buenas historias.</p>
+    <button type="button" class="feliz-ok">¡Feliz Navidad! ✨</button>
+  </div>
+</div>
+<style id="feliz-css">#feliz{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:1.2rem;background:rgba(10,15,32,.62);backdrop-filter:blur(3px);animation:fzIn .5s ease both}
+#feliz[hidden]{display:none}
+.feliz-card{position:relative;max-width:440px;width:100%;text-align:center;padding:2rem 1.5rem 1.6rem;border-radius:24px;color:#F8EFD8;background:radial-gradient(circle at 50% 0%,#33466F,#1B2542 70%);border:1px solid rgba(246,199,126,.7);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(246,199,126,.25)}
+.feliz-ico{font-size:2.4rem;line-height:1}
+.feliz-card h2{margin:.4rem 0 0;font:400 clamp(2rem,9vw,2.7rem)/1.05 var(--f-display);color:#F6C77E;text-shadow:0 0 18px rgba(246,199,126,.4)}
+.feliz-de{margin:.3rem 0 1rem;font:800 .8rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:#C9D6F5}
+.feliz-tx{font-size:1.02rem;line-height:1.55;margin-bottom:1.3rem}
+.feliz-ok{border:0;cursor:pointer;padding:.7rem 1.4rem;border-radius:999px;background:#F6C77E;color:#1B2542;font:800 1rem var(--f-body)}
+.feliz-x{position:absolute;top:.5rem;right:.7rem;border:0;background:none;color:#F8EFD8;font-size:1.8rem;line-height:1;cursor:pointer;padding:.2rem .5rem}
+@keyframes fzIn{from{opacity:0}to{opacity:1}}</style>
+<script>(function(){var f=document.getElementById("feliz");if(!f)return;var h=new Date(Date.now()-5*36e5).toISOString().slice(0,10);if(h>"2026-12-31")return f.remove();f.hidden=false;function c(){f.hidden=true}f.addEventListener("click",function(e){if(e.target===f||e.target.closest(".feliz-x,.feliz-ok"))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script>
 </body>
 </html>
